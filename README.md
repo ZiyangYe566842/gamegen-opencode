@@ -10,6 +10,29 @@ GameGen is a local CLI that coordinates OpenCode agents around a Vite + TypeScri
 
 **Status:** local MVP, version 0.10.3. The screenshot shows the bundled starter demo; it is not evidence of a paid AI generation run.
 
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  A[Text / image / video references] --> B[GameGen CLI]
+  B --> C[OpenCode agent workflows]
+  C --> D[Vite + TypeScript + Canvas project]
+  D --> E[Build and browser QA]
+  E --> F{Checks pass?}
+  F -- No --> G[Bounded repair and polish]
+  G --> D
+  F -- Yes --> H[Preview and source export]
+```
+
+| Layer | Responsibility |
+| --- | --- |
+| Input and CLI | Prompt, reference roles, job selection and configuration |
+| Agent orchestration | Planning, coding, asset handling and iterative improvement |
+| Game runtime | Editable browser-game source |
+| Validation | Build checks, browser tests and evidence-based acceptance |
+
+[Explore the detailed architecture](docs/ARCHITECTURE.md) · [Read the CLI guide](docs/CLI.md)
+
 ## What it does
 
 - Create game projects from natural-language prompts.
